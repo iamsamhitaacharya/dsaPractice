@@ -1,6 +1,7 @@
 #include<iostream>
 #include<list>
 #include<vector>
+#include<queue>
 using namespace std;
 
 class Graph{
@@ -29,18 +30,53 @@ public:
             cout << endl;
         }
     }
+
+    void bfs(){
+        queue<int>q;
+        vector<bool>vis(7,0);
+        int src=0;
+        q.push(src);
+        vis[src]=true;
+        q.push(-1); 
+        while(!q.empty()){
+            int node = q.front();
+            if(node == -1){
+                cout << endl;
+                q.pop();
+                if(!q.empty())
+                    q.push(-1);  
+            continue;
+            }
+            cout << node << " ";
+             q.pop();
+             list<int>neighbours = l[node];
+             for(int v: neighbours){
+                if(vis[v]==false){
+                    q.push(v);
+                    vis[v]=true;
+                }
+                
+             }
+             
+        }
+
+    }
 };
 
 
 int main(){
-    Graph graph(5);
+    Graph graph(7);
 
     graph.addEdge(0,1);
-    graph.addEdge(1,2);
+    graph.addEdge(0,2);
     graph.addEdge(1,3);
-    graph.addEdge(2,3);
+    graph.addEdge(3,4);
     graph.addEdge(2,4);
+    graph.addEdge(3,5);
+    graph.addEdge(4,5);
+    graph.addEdge(5,6);
     graph.print();
+    graph.bfs();
 
     
     return 0;
