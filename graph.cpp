@@ -75,16 +75,20 @@ public:
     }
 
     void dfs(){
-        int src=0;
         vector<bool>vis(7,0);
-        dfsHelper(src, vis);
+        for(int i=0;  i<V; i++){
+            if(!vis[i]){
+                    dfsHelper(i, vis);
+            }
+        }
+
         
     }
 };
 
 
 int main(){
-    Graph graph(7);
+    Graph graph(9);
 
     graph.addEdge(0,1);
     graph.addEdge(0,2);
@@ -94,6 +98,7 @@ int main(){
     graph.addEdge(3,5);
     graph.addEdge(4,5);
     graph.addEdge(5,6);
+    graph.addEdge(7,8);
     graph.print();
     graph.bfs();
     graph.dfs();
