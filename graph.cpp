@@ -61,6 +61,25 @@ public:
         }
 
     }
+
+    void dfsHelper(int u, vector<bool>&vis){
+        cout << u << " ";
+        vis[u]=true;
+        list<int>neighbours= l[u];
+        for(int v: neighbours){
+            if(vis[v]==false){
+                dfsHelper(v, vis);
+            }
+        }
+
+    }
+
+    void dfs(){
+        int src=0;
+        vector<bool>vis(7,0);
+        dfsHelper(src, vis);
+        
+    }
 };
 
 
@@ -77,6 +96,7 @@ int main(){
     graph.addEdge(5,6);
     graph.print();
     graph.bfs();
+    graph.dfs();
 
     
     return 0;
