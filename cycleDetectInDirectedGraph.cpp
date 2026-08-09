@@ -35,9 +35,9 @@ public:
 
     bool hasCycle(){
         int src = 0;
-        vector<bool>vis(5,false);
+        vector<bool>vis(4,false);
         int par = -1;
-        vector<bool>recurPath(5,false);
+        vector<bool>recurPath(4,false);
         for(int i=0; i<V; i++){
             if(!vis[i]){
                 if(hasCycleRecursion(i, vis, recurPath)) return true;     
