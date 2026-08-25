@@ -21,23 +21,18 @@ public:
 
     bool isBipartite(){
         queue<int>q;
-        vector<bool>vis(V, false);
-        vector<int>color(V,-1);
-
+        vector<int>vis(V, -1);
         q.push(0);
-        color[0]=0;
-
         while(q.size()>0){
             int curr = q.front();
             q.pop();
             list<int>neighbours = l[curr];
             for(int v: neighbours){
-                if(!vis[v]){
-                    vis[v] = true;
-                    color[v]=!color[curr];
+                if(vis[v] == -1){
+                    vis[v] = !vis[curr];
                     q.push(v);
                 }else{
-                    if(color[v]==color[curr]){
+                    if(vis[v]==vis[curr]){
                         return false;
                     }
                 }
