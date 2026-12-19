@@ -21,7 +21,7 @@ public:
         if(par[x] == x){
             return x;
         }
-        return find(par[x]);
+        return par[x]=find(par[x]); //path compression
     }
 
     void unionByRank(int a, int b){
